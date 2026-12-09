@@ -1,6 +1,5 @@
 package org.jetbrains.ktor.sample.ai
 
-import dev.langchain4j.model.chat.StreamingChatLanguageModelReply
 import dev.langchain4j.service.MemoryId
 import dev.langchain4j.service.SystemMessage
 import dev.langchain4j.service.UserMessage
@@ -12,6 +11,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.TimeSource
 import kotlinx.coroutines.flow.Flow
+import me.kpavlov.langchain4j.kotlin.model.chat.StreamingChatModelReply
 import org.jetbrains.ktor.sample.config.AiModule
 import org.jetbrains.ktor.sample.track
 
@@ -65,6 +65,6 @@ class AiService(module: AiModule, registry: MeterRegistry) {
         fun example(
             @MemoryId userId: Long,
             @V("question") question: String,
-        ): Flow<StreamingChatLanguageModelReply>
+        ): Flow<StreamingChatModelReply>
     }
 }

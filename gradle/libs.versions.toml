@@ -1,22 +1,25 @@
 [versions]
-kotlin = "2.1.10"
-ktor = "3.2.0-eap-1289"
-logback = "1.4.14"
-exposed = "0.60.0"
-hikari = "6.2.1"
-postgresql = "42.7.1"
-testcontainers = "1.19.3"
-kotlinx-datetime = "0.5.0"
-bouncycastle = "1.80"
-langchain4j = "1.0.0-beta2"
-flyway = "10.10.0"
-micrometer = "1.12.2"
-androidx-lifecycle = "2.8.4"
-compose-multiplatform = "1.7.3"
-kotlinx-coroutines = "1.9.0"
-spotless = "7.0.2"
-ktfmt = "0.54"
-langchain4j-kotlin = "0.1.8"
+kotlin = "2.5.0"
+ktor = "3.6.2"
+ktor-plugin = "3.6.0"
+logback = "1.6.8"
+exposed = "1.6.1"
+hikari = "7.1.0"
+postgresql = "42.7.15"
+testcontainers = "2.0.5"
+kotlinx-datetime = "0.8.0"
+bouncycastle = "1.87"
+langchain4j = "1.24.1"
+langchain4j-integrations = "1.24.1-beta34"
+flyway = "13.13.0"
+micrometer = "1.18.0"
+androidx-lifecycle = "2.11.0"
+compose-multiplatform = "1.13.0"
+compose-icons = "1.7.3"
+kotlinx-coroutines = "1.11.0"
+spotless = "8.12.0"
+ktfmt = "0.64"
+langchain4j-kotlin = "0.3.0"
 
 [libraries]
 kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
@@ -25,10 +28,10 @@ kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.
 bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
 
 langchain4j = { module = "dev.langchain4j:langchain4j", version.ref = "langchain4j" }
-langchain4j-embeddings = { module = "dev.langchain4j:langchain4j-embeddings-all-minilm-l6-v2-q", version.ref = "langchain4j" }
+langchain4j-embeddings = { module = "dev.langchain4j:langchain4j-embeddings-all-minilm-l6-v2-q", version.ref = "langchain4j-integrations" }
 langchain4j-openai = { module = "dev.langchain4j:langchain4j-open-ai", version.ref = "langchain4j" }
 langchain4j-ollama = { module = "dev.langchain4j:langchain4j-ollama", version.ref = "langchain4j" }
-langchain4j-pdf = { module = "dev.langchain4j:langchain4j-document-parser-apache-pdfbox", version.ref = "langchain4j" }
+langchain4j-pdf = { module = "dev.langchain4j:langchain4j-document-parser-apache-pdfbox", version.ref = "langchain4j-integrations" }
 lanchain4j-kotlin = { module = "me.kpavlov.langchain4j.kotlin:langchain4j-kotlin", version.ref = "langchain4j-kotlin" }
 
 ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
@@ -64,11 +67,12 @@ flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql", versio
 kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 
 testcontainers-core = { module = "org.testcontainers:testcontainers", version.ref = "testcontainers" }
-testcontainers-junit = { module = "org.testcontainers:junit-jupiter", version.ref = "testcontainers" }
-testcontainers-postgresql = { module = "org.testcontainers:postgresql", version.ref = "testcontainers" }
+testcontainers-junit = { module = "org.testcontainers:testcontainers-junit-jupiter", version.ref = "testcontainers" }
+testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql", version.ref = "testcontainers" }
 
 androidx-lifecycle-viewmodel = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "androidx-lifecycle" }
 androidx-lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
+compose-icons-core = { module = "org.jetbrains.compose.material:material-icons-core", version.ref = "compose-icons" }
 
 [bundles]
 exposed = [
@@ -119,7 +123,7 @@ kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-ktor = { id = "io.ktor.plugin", version = "3.1.1" }
+ktor = { id = "io.ktor.plugin", version.ref = "ktor-plugin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-assert = { id = "org.jetbrains.kotlin.plugin.power-assert", version.ref = "kotlin" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

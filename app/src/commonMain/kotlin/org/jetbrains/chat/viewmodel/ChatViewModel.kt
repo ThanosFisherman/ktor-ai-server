@@ -1,18 +1,12 @@
 package org.jetbrains.chat.viewmodel
 
-import kotlin.uuid.ExperimentalUuidApi
-import kotlin.uuid.Uuid
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.update
-import kotlinx.datetime.Clock
-import kotlinx.datetime.Instant
+import kotlinx.coroutines.flow.*
 import org.jetbrains.chat.repository.ChatRepository
+import kotlin.time.Clock
+import kotlin.time.Instant
+import kotlin.uuid.Uuid
 
 data class ChatState(
     val messages: List<Message> = emptyList(),
@@ -21,7 +15,6 @@ data class ChatState(
     val error: String? = null,
 )
 
-@OptIn(ExperimentalUuidApi::class)
 data class Message(
     val id: String = Uuid.random().toString(),
     val content: String,
@@ -64,7 +57,7 @@ class ChatViewModel(private val repository: ChatRepository, private val scope: C
                 state.copy(
                     messages =
                         state.messages.dropLast(1) +
-                            lastMessageOrNull.copy(content = updatedContent, isComplete = true),
+                                lastMessageOrNull.copy(content = updatedContent, isComplete = true),
                     isLoading = false,
                 )
             } else {

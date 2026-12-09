@@ -5,7 +5,7 @@ import dev.langchain4j.data.document.splitter.DocumentSplitters
 import dev.langchain4j.data.segment.TextSegment
 import dev.langchain4j.memory.chat.ChatMemoryProvider
 import dev.langchain4j.memory.chat.MessageWindowChatMemory
-import dev.langchain4j.model.chat.StreamingChatLanguageModel
+import dev.langchain4j.model.chat.StreamingChatModel
 import dev.langchain4j.model.embedding.EmbeddingModel
 import dev.langchain4j.model.embedding.onnx.allminilml6v2q.AllMiniLmL6V2QuantizedEmbeddingModel
 import dev.langchain4j.model.openai.OpenAiStreamingChatModel
@@ -28,9 +28,12 @@ data class AIConfig(
     val maxOverlapSizeInTokens: Int,
 )
 
-class AiModule(config: AIConfig, memoryStore: ChatMemoryStore) {
-    private val model: StreamingChatLanguageModel =
-        OpenAiStreamingChatModel.builder().apiKey(config.apiKey).modelName(config.model).build()
+class AiModule(
+    config: AIConfig,
+    memoryStore: ChatMemoryStore,
+    private val model: StreamingChatModel =
+        OpenAiStreamingChatModel.builder().apiKey(config.apiKey).modelName(config.model).build(),
+) {
 
     private val store: EmbeddingStore<TextSegment> = InMemoryEmbeddingStore()
     private val embeddings: EmbeddingModel = AllMiniLmL6V2QuantizedEmbeddingModel()
@@ -62,7 +65,7 @@ class AiModule(config: AIConfig, memoryStore: ChatMemoryStore) {
 
     fun <A : Any> service(kClass: KClass<A>): A =
         AiServices.builder<A>(kClass.java)
-            .streamingChatLanguageModel(model)
+            .streamingChatModel(model)
             .chatMemoryProvider(memory)
             .contentRetriever(retriever)
             .build()

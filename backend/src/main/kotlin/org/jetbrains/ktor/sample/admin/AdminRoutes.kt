@@ -14,6 +14,7 @@ import io.ktor.utils.io.copyTo
 import java.io.File
 import kotlin.io.path.createTempFile
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.emptyFlow
@@ -24,6 +25,7 @@ import org.jetbrains.ktor.sample.ai.DocumentService
 
 @Serializable data class DocumentUpload(val content: String)
 
+@OptIn(ExperimentalCoroutinesApi::class)
 fun Routing.installAdminRoutes(documents: Deferred<DocumentService>) {
     authenticate {
         post("/admin/documents/upload") {

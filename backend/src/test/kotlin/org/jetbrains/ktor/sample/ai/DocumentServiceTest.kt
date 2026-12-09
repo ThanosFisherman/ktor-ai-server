@@ -1,8 +1,8 @@
 package org.jetbrains.ktor.sample.ai
 
 import dev.langchain4j.model.ollama.OllamaStreamingChatModel
-import io.micrometer.prometheus.PrometheusConfig
-import io.micrometer.prometheus.PrometheusMeterRegistry
+import io.micrometer.prometheusmetrics.PrometheusConfig
+import io.micrometer.prometheusmetrics.PrometheusMeterRegistry
 import java.io.File
 import java.time.Duration
 import kotlin.io.path.createTempFile

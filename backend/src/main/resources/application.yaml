@@ -16,6 +16,7 @@ config:
     cachePrepStmts: "$DB_CACHE_PREP_STMTS:true"
     prepStmtCacheSize: "$DB_PREP_STMT_CACHE_SIZE:250"
     prepStmtCacheSqlLimit: "$DB_PREP_STMT_CACHE_SQL_LIMIT:2048"
+    sslMode: "$DB_SSL_MODE:prefer"
   flyway:
     locations: "$FLYWAY_LOCATIONS:classpath:db/migration"
     baselineOnMigrate: "$FLYWAY_BASELINE_ON_MIGRATE:true"

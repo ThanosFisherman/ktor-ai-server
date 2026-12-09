@@ -2,8 +2,8 @@ package org.jetbrains.ktor.sample
 
 import kotlin.properties.ReadOnlyProperty
 import kotlin.reflect.KProperty
-import org.jetbrains.exposed.sql.Database
-import org.jetbrains.exposed.sql.transactions.TransactionManager
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
 import org.jetbrains.ktor.sample.config.dataSource
 import org.jetbrains.ktor.sample.config.flyway
 import org.junit.ClassRule

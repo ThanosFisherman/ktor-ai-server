@@ -14,7 +14,6 @@ spotless {
         target("**/*.kt", "**/*.kts")
         ktfmt(libs.versions.ktfmt.get()).kotlinlangStyle().configure {
             it.setRemoveUnusedImports(true)
-            it.setManageTrailingCommas(true)
         }
     }
 }

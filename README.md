@@ -62,7 +62,7 @@ The project uses a version catalog (see `gradle/libs.versions.toml`) to declare 
 ## Setup Instructions
 
 ### Prerequisites
-- JDK 17 or higher
+- JDK 21 (verified with the current Gradle wrapper)
 - Docker and Docker Compose
 
 ### Building the Project
@@ -72,6 +72,10 @@ The project uses a version catalog (see `gradle/libs.versions.toml`) to declare 
 
 ### Database Setup
 The database is automatically set up when running with Docker Compose. The application uses Flyway to manage database migrations.
+`DB_SSL_MODE` defaults to PostgreSQL's `prefer`, which permits unencrypted connections if SSL
+is unavailable (as with the local Docker database). For remote deployments, set
+`DB_SSL_MODE=verify-full` and configure the PostgreSQL client CA certificate; use `require`
+only if certificate verification is not needed.
 
 ## Usage Instructions
 
@@ -88,8 +92,12 @@ docker-compose up -d
 ```
 
 ### Accessing the UI
-- The UI is available at http://localhost
-- Login with the credentials configured in Keycloak (user: ktor_user, pw: ktor_password)
+- Build the frontend with `./gradlew :app:buildDevWebsite` before starting the backend.
+- Open http://localhost:8000 and authenticate using the configured OAuth provider. Set
+  `AUTH_CLIENT_ID`, `AUTH_CLIENT_SECRET`, and `AUTH_REDIRECT_URL` for that provider.
+- For frontend development, `./gradlew :app:wasmJsBrowserDevelopmentRun` starts a separate
+  browser development server. Authenticate at http://localhost:8000 first; chat connections
+  require the backend and its session.
 
 ### Example Interactions
 You can ask the travel assistant questions like:
