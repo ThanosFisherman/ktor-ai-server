@@ -9,7 +9,7 @@ postgresql = "42.7.15"
 testcontainers = "2.0.5"
 kotlinx-datetime = "0.8.0"
 bouncycastle = "1.87"
-langchain4j = "1.24.1"
+langchain4j = "1.25.0"
 langchain4j-integrations = "1.24.1-beta34"
 flyway = "13.13.0"
 micrometer = "1.18.0"
@@ -32,7 +32,7 @@ langchain4j-embeddings = { module = "dev.langchain4j:langchain4j-embeddings-all-
 langchain4j-openai = { module = "dev.langchain4j:langchain4j-open-ai", version.ref = "langchain4j" }
 langchain4j-ollama = { module = "dev.langchain4j:langchain4j-ollama", version.ref = "langchain4j" }
 langchain4j-pdf = { module = "dev.langchain4j:langchain4j-document-parser-apache-pdfbox", version.ref = "langchain4j-integrations" }
-lanchain4j-kotlin = { module = "me.kpavlov.langchain4j.kotlin:langchain4j-kotlin", version.ref = "langchain4j-kotlin" }
+langchain4j-kotlin = { module = "dev.langchain4j:langchain4j-kotlin", version = "1.25.0-beta35" }
 
 ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
 ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
@@ -93,7 +93,7 @@ langchain4j = [
     "langchain4j-openai",
     "langchain4j-ollama",
     "langchain4j-pdf",
-    "lanchain4j-kotlin"
+    "langchain4j-kotlin"
 ]
 ktor-server = [
     "ktor-server-netty",

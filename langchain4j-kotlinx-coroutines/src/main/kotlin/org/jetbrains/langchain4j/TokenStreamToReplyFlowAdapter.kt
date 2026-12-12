@@ -1,11 +1,11 @@
 package org.jetbrains.langchain4j
 
+import dev.langchain4j.kotlin.model.chat.StreamingChatModelReply
 import dev.langchain4j.service.TokenStream
 import dev.langchain4j.spi.services.TokenStreamAdapter
+import kotlinx.coroutines.flow.Flow
 import java.lang.reflect.ParameterizedType
 import java.lang.reflect.Type
-import kotlinx.coroutines.flow.Flow
-import me.kpavlov.langchain4j.kotlin.model.chat.StreamingChatModelReply
 
 class TokenStreamToReplyFlowAdapter : TokenStreamAdapter {
     override fun canAdaptTokenStreamTo(type: Type?): Boolean {
@@ -13,7 +13,7 @@ class TokenStreamToReplyFlowAdapter : TokenStreamAdapter {
             if (type.rawType === Flow::class.java) {
                 val typeArguments: Array<Type?> = type.actualTypeArguments
                 return typeArguments.size == 1 &&
-                    typeArguments[0] === StreamingChatModelReply::class.java
+                        typeArguments[0] === StreamingChatModelReply::class.java
             }
         }
         return false
